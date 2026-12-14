@@ -57,10 +57,10 @@ jobs:
           - device: pixel-7
             api-level: "37"
 
-          # Google Play: pixel-7 / API 34 (the Play cell Pixel 7 keeps until its removal)
-          - device: pixel-7
-            api-level: "34"
-            google-play: true
+          # No Google Play cells: since 14 December 2026 the API runs every Play
+          # cell on m1 whatever runner type is asked for (dcd#1620), so a cpu1
+          # Play leg would only re-run the m1 Play cell. They are in
+          # android-devices-matrix-m1.yml.
 
           # Generic Tablet supports API 36 and 37 (37 is in android-new-devices-matrix.yml)
           - device: generic-tablet
@@ -78,7 +78,6 @@ jobs:
           workspace: ./flows/chrome-flow.yaml
           android-device: ${{ matrix.device }}
           android-api-level: ${{ matrix.api-level }}
-          google-play: ${{ matrix.google-play || '' }}
           runner-type: cpu1
           use-beta: ${{ github.event.inputs.use-beta }}
-          name: "${{ matrix.device }} - Android API ${{ matrix.api-level }}${{ matrix.google-play && ' with Play' || '' }} Test Run"
+          name: "${{ matrix.device }} - Android API ${{ matrix.api-level }} Test Run"
