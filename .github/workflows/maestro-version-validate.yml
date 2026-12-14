@@ -138,10 +138,14 @@ jobs:
           # that keeps its own copy of the binaries. A version can land on one and miss
           # the other, so each is exercised separately. There is no gpu1 leg: the gpu1
           # runner type was removed on 9 November 2026 and the API runs a gpu1 request
-          # on cpu1, so the leg would only repeat android-cpu1. Google Play is pinned to
-          # pixel-7 / API 34 because that matrix is deliberately sparse - do not widen it.
-          # Google Play on m1 (dcd#1620) is its own leg: the Macs hold their own arm64
-          # Play AVDs, and Play moves there from cpu1 on 14 December 2026.
+          # on cpu1, so the leg would only repeat android-cpu1. Since 14 December 2026
+          # the API runs every Google Play run on m1 whatever runner type it names
+          # (dcd#1620), so both Play legs are m1 legs and prod-only below:
+          # android-play asks for the default runner type, which is how most Play
+          # users submit, and android-m1-play names m1. android-play is pinned to
+          # pixel-8 / API 34, the API 34 Play cell that stays after the Pixel 7
+          # removal (11 January 2027); the Play matrix is deliberately sparse - do
+          # not widen it.
           #
           # `envs` is which environments actually have hardware for that leg, and it is
           # load-bearing rather than tidiness. The m1 Android runner and the whole m4
@@ -162,7 +166,7 @@ jobs:
           [
             {"key": "android-cpu1", "platform": "android", "runner-type": "default", "google-play": "", "android-device": "", "android-api-level": "", "ios-device": "", "ios-version": "", "envs": ["dev", "prod"]},
             {"key": "android-m1", "platform": "android", "runner-type": "m1", "google-play": "", "android-device": "", "android-api-level": "", "ios-device": "", "ios-version": "", "envs": ["prod"]},
-            {"key": "android-play", "platform": "android", "runner-type": "default", "google-play": "true", "android-device": "pixel-7", "android-api-level": "34", "ios-device": "", "ios-version": "", "envs": ["dev", "prod"]},
+            {"key": "android-play", "platform": "android", "runner-type": "default", "google-play": "true", "android-device": "pixel-8", "android-api-level": "34", "ios-device": "", "ios-version": "", "envs": ["prod"]},
             {"key": "android-m1-play", "platform": "android", "runner-type": "m1", "google-play": "true", "android-device": "pixel-10", "android-api-level": "36", "ios-device": "", "ios-version": "", "envs": ["prod"]},
             {"key": "ios-default", "platform": "ios", "runner-type": "default", "google-play": "", "android-device": "", "android-api-level": "", "ios-device": "iphone-16", "ios-version": "18", "envs": ["dev", "prod"]},
             {"key": "ios-m4", "platform": "ios", "runner-type": "m4", "google-play": "", "android-device": "", "android-api-level": "", "ios-device": "iphone-16", "ios-version": "18", "envs": ["prod"]}

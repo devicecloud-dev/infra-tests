@@ -51,7 +51,12 @@ jobs:
             api-level: "37"
 
           # Google Play on m1 (dcd#1620): the Mac Play AVDs, M1_PLAY_SIMULATORS
-          # in dcd. Play moves here from cpu1 on 14 December 2026.
+          # in dcd. Play moved here from cpu1 on 14 December 2026. pixel-7 / API 34
+          # joined once its AVD was on every Mac; it goes with the Pixel 7
+          # removal, targeted for 11 January 2027.
+          - device: pixel-7
+            api-level: "34"
+            google-play: true
           - device: pixel-8
             api-level: "34"
             google-play: true
